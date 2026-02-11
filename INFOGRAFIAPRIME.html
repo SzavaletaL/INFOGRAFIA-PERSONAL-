@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA vs Tradicional - Detalle Técnico Profundo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .bar-grow {
+            transition: width 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .neural-node {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .grid-pattern {
+            background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+            background-size: 24px 24px;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-16">
+
+    <!-- Navbar Institucional Mejorada -->
+    <nav class="bg-[#002B5B] text-white py-4 px-8 sticky top-0 z-50 shadow-xl border-b-2 border-blue-400">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-white p-1.5 rounded-lg shadow-inner">
+                    <div class="w-10 h-10 flex items-center justify-center border-2 border-[#002B5B] rounded text-[#002B5B] font-black text-xl italic">U</div>
+                </div>
+                <div>
+                    <h1 class="font-black text-lg tracking-tight uppercase leading-none">U. Andina del Cusco</h1>
+                    <p class="text-[10px] text-blue-300 font-bold uppercase tracking-[0.2em]">Ingeniería de Sistemas • IA</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="text-right hidden sm:block">
+                    <p class="text-[9px] font-bold text-blue-200 uppercase opacity-70">Docente</p>
+                    <p class="text-xs font-black">Mg. Ing. Hugo Espetia Huamanga</p>
+                </div>
+                <div class="bg-blue-600/40 px-4 py-2 rounded-xl border border-blue-400/30">
+                    <span class="text-[10px] font-black tracking-widest uppercase">Grupo HABA</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 mt-8">
+        
+        <!-- Encabezado con Contexto del Problema -->
+        <header class="bg-white rounded-[2.5rem] p-10 shadow-sm border border-slate-200 mb-10 relative overflow-hidden">
+            <div class="relative z-10 max-w-4xl">
+                <span class="text-blue-600 font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">Estudio Comparativo Final</span>
+                <h2 class="text-5xl md:text-6xl font-black text-slate-900 tracking-tighter leading-[0.9] mb-6">
+                    SISTEMA <span class="text-blue-600">TRADICIONAL</span><br>VS SISTEMA <span class="text-indigo-600">INTELIGENTE</span>
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base font-medium leading-relaxed mb-6">
+                    El proyecto evalúa la capacidad de una <strong>Red Neuronal Feedforward</strong> para aproximar una función de regresión multivariable compleja generada mediante un modelo paramétrico. Se busca determinar si la IA puede "descubrir" los pesos económicos sin intervención humana explícita.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <div class="bg-slate-100 px-3 py-1.5 rounded-full text-[10px] font-bold text-slate-500 uppercase flex items-center gap-2">
+                        <i data-lucide="binary" class="w-3"></i> TensorFlow 2.15.0
+                    </div>
+                    <div class="bg-slate-100 px-3 py-1.5 rounded-full text-[10px] font-bold text-slate-500 uppercase flex items-center gap-2">
+                        <i data-lucide="layers" class="w-3"></i> Scikit-Learn 1.3.2
+                    </div>
+                </div>
+            </div>
+            <div class="absolute -right-20 -bottom-20 opacity-5 hidden lg:block">
+                <i data-lucide="cpu" class="w-96 h-96"></i>
+            </div>
+        </header>
+
+        <!-- Bloque 1: Dataset y Preprocesamiento -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+            <div class="lg:col-span-8 bg-white rounded-[2.5rem] p-8 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-blue-100 rounded-lg text-blue-600"><i data-lucide="database"></i></div>
+                        <h3 class="font-black text-xl uppercase">Generación y Preprocesamiento</h3>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest">Lógica de Generación</h4>
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 font-mono text-[11px] text-blue-800">
+                            P = (A * 800) + (H * 5000) - (An * 1000) - (D * 2000) + 50000 + Ruido
+                        </div>
+                        <p class="text-xs text-slate-500 italic">Se añade ruido gaussiano para simular la imperfección del mercado real.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest">Normalización Crítica</h4>
+                        <div class="flex items-center gap-4 bg-indigo-50 p-4 rounded-2xl border border-indigo-100">
+                            <i data-lucide="refresh-ccw" class="text-indigo-600"></i>
+                            <div>
+                                <p class="text-[11px] font-bold text-indigo-900">StandardScaler</p>
+                                <p class="text-[10px] text-indigo-700 leading-tight">Elimina la dominancia del Área (m²) sobre Habitaciones para evitar gradientes explosivos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-4 bg-[#002B5B] rounded-[2.5rem] p-8 text-white shadow-xl flex flex-col justify-between">
+                <div>
+                    <h4 class="text-xs font-black text-blue-300 uppercase tracking-widest mb-6">Especificaciones (Anexo B)</h4>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between text-[11px] border-b border-white/10 pb-2">
+                            <span class="opacity-60 uppercase">OS</span>
+                            <span class="font-bold">Ubuntu 22.04 LTS</span>
+                        </li>
+                        <li class="flex justify-between text-[11px] border-b border-white/10 pb-2">
+                            <span class="opacity-60 uppercase">CPU</span>
+                            <span class="font-bold">Intel Core i7-10700K</span>
+                        </li>
+                        <li class="flex justify-between text-[11px] border-b border-white/10 pb-2">
+                            <span class="opacity-60 uppercase">RAM</span>
+                            <span class="font-bold">16 GB DDR4</span>
+                        </li>
+                        <li class="flex justify-between text-[11px]">
+                            <span class="opacity-60 uppercase">Runtime</span>
+                            <span class="font-bold">Python 3.10.12</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 p-4 bg-white/10 rounded-2xl">
+                    <p class="text-xs font-bold text-center">Precisión alcanzada: 98.7%</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloque 2: El Duelo de Resultados -->
+        <section class="mb-10">
+            <div class="bg-white rounded-[3rem] p-10 border border-slate-200 shadow-sm relative">
+                <h3 class="text-2xl font-black uppercase text-center mb-12 tracking-tighter">Análisis de Errores y Convergencia</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+                    <!-- Tradicional -->
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs italic">T</div>
+                            <h4 class="font-black text-sm uppercase tracking-widest text-slate-800">Modelo Tradicional</h4>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100">
+                            <p class="text-[10px] uppercase font-black text-slate-400 mb-1 tracking-widest">MAE (Ideal)</p>
+                            <p class="text-3xl font-black text-slate-900 leading-none mb-4">$11,948</p>
+                            <p class="text-[11px] text-slate-500 leading-relaxed font-medium">
+                                Predicción basada en lógica determinista. El error proviene únicamente del ruido sintético del dataset.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico Visual de Error -->
+                    <div class="flex flex-col items-center justify-center p-6 bg-slate-900 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+                        <div class="absolute inset-0 grid-pattern opacity-10"></div>
+                        <div class="relative z-10 w-full">
+                            <h5 class="text-center text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em] mb-6">Brecha de Precisión</h5>
+                            <div class="flex justify-between items-end gap-2 h-32 mb-4">
+                                <div id="bar-trad" class="w-1/2 bg-blue-600 rounded-t-xl bar-grow" style="height: 0%"></div>
+                                <div id="bar-ia" class="w-1/2 bg-indigo-500 rounded-t-xl bar-grow" style="height: 0%"></div>
+                            </div>
+                            <div class="flex justify-between text-[9px] font-black text-white/40 uppercase tracking-widest">
+                                <span>Tradicional</span>
+                                <span>IA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inteligente -->
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-xs italic">IA</div>
+                            <h4 class="font-black text-sm uppercase tracking-widest text-slate-800">Modelo Inteligente</h4>
+                        </div>
+                        <div class="bg-indigo-50 p-6 rounded-3xl border border-indigo-100">
+                            <p class="text-[10px] uppercase font-black text-indigo-400 mb-1 tracking-widest">MAE (Real)</p>
+                            <p class="text-3xl font-black text-indigo-600 leading-none mb-4">$13,573</p>
+                            <p class="text-[11px] text-indigo-700 leading-relaxed font-medium">
+                                Predicción basada en pesos sinápticos ajustados mediante <strong>Backpropagation</strong> y optimización Adam.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Diferencia Porcentual -->
+                <div class="mt-10 p-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-center gap-8">
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] font-black uppercase text-slate-400 tracking-widest">Diferencia de Error</span>
+                        <span class="text-xl font-black text-red-500">+13.6%</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] font-black uppercase text-slate-400 tracking-widest">Error RMSE IA</span>
+                        <span class="text-xl font-black text-slate-900">$17,219</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloque 3: Arquitectura Técnica de la Red -->
+        <section class="mb-10">
+            <div class="bg-slate-900 rounded-[3rem] p-12 text-white shadow-2xl relative overflow-hidden">
+                <div class="absolute inset-0 grid-pattern opacity-5"></div>
+                <div class="relative z-10">
+                    <div class="text-center mb-12">
+                        <h3 class="text-3xl font-black uppercase tracking-widest">Arquitectura Feedforward</h3>
+                        <p class="text-slate-500 text-sm mt-2">Especificación técnica según anexo del código</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+                        <!-- Input -->
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center neural-node mb-4">
+                                <i data-lucide="monitor" class="w-8 h-8"></i>
+                            </div>
+                            <h5 class="font-black text-xs">CAPA ENTRADA</h5>
+                            <p class="text-[10px] text-blue-400 font-bold">4 Neuronas</p>
+                        </div>
+                        
+                        <!-- Middle -->
+                        <div class="md:col-span-2 bg-white/5 p-8 rounded-[2.5rem] border border-white/10 backdrop-blur-sm">
+                            <h5 class="text-center text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-8">Capas Ocultas (Dense)</h5>
+                            <div class="flex justify-around items-center">
+                                <div class="text-center">
+                                    <div class="w-10 h-10 rounded-full bg-indigo-500/80 mx-auto mb-2 border-2 border-slate-900"></div>
+                                    <p class="text-[11px] font-bold">Dense 1</p>
+                                    <p class="text-[9px] text-slate-400">64 N | ReLU</p>
+                                </div>
+                                <i data-lucide="chevron-right" class="text-slate-700 w-4"></i>
+                                <div class="text-center">
+                                    <div class="w-10 h-10 rounded-full bg-indigo-500/60 mx-auto mb-2 border-2 border-slate-900"></div>
+                                    <p class="text-[11px] font-bold">Dense 2</p>
+                                    <p class="text-[9px] text-slate-400">32 N | ReLU</p>
+                                </div>
+                                <i data-lucide="chevron-right" class="text-slate-700 w-4"></i>
+                                <div class="text-center">
+                                    <div class="w-10 h-10 rounded-full bg-indigo-500/40 mx-auto mb-2 border-2 border-slate-900"></div>
+                                    <p class="text-[11px] font-bold">Dense 3</p>
+                                    <p class="text-[9px] text-slate-400">16 N | ReLU</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output -->
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-500 flex items-center justify-center neural-node mb-4">
+                                <i data-lucide="check-circle" class="w-8 h-8"></i>
+                            </div>
+                            <h5 class="font-black text-xs">CAPA SALIDA</h5>
+                            <p class="text-[10px] text-emerald-400 font-bold">1 Neurona | Linear</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 pt-8 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div class="p-4 bg-white/5 rounded-2xl">
+                            <p class="text-[9px] font-bold text-slate-500 uppercase mb-1">Optimización</p>
+                            <p class="text-xs font-black">ADAM (lr=0.001)</p>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-2xl">
+                            <p class="text-[9px] font-bold text-slate-500 uppercase mb-1">Función Pérdida</p>
+                            <p class="text-xs font-black uppercase">MeanSquaredError</p>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-2xl">
+                            <p class="text-[9px] font-bold text-slate-500 uppercase mb-1">Entrenamiento</p>
+                            <p class="text-xs font-black uppercase">50 Épocas | Batch=32</p>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-2xl">
+                            <p class="text-[9px] font-bold text-slate-500 uppercase mb-1">Regularización</p>
+                            <p class="text-xs font-black uppercase">Dropout 0.2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Créditos y Autores Mejorado -->
+        <footer class="flex flex-col md:flex-row justify-between items-center bg-white border border-slate-200 rounded-[2.5rem] p-8 md:p-12 shadow-sm">
+            <div class="mb-8 md:mb-0">
+                <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Equipo de Desarrollo - Grupo HABA</h4>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black text-[10px] text-blue-600">MT</div>
+                        <p class="text-sm font-bold text-slate-800">Morales Ttito Honorio</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black text-[10px] text-blue-600">TC</div>
+                        <p class="text-sm font-bold text-slate-800">Torres Cáceres Sayo Michael</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black text-[10px] text-blue-600">ZL</div>
+                        <p class="text-sm font-bold text-slate-800">Zavaleta Luna Sebastian (SM)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center md:text-right">
+                <div class="inline-block px-4 py-2 bg-blue-50 text-blue-700 rounded-xl border border-blue-100 mb-6">
+                    <p class="text-[10px] font-black uppercase tracking-widest">Estado del Proyecto</p>
+                    <p class="text-xs font-bold">Documentación Final Completada</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Cusco - Perú</p>
+                    <p class="text-xs font-black text-slate-900">2026</p>
+                </div>
+                <div class="mt-4 flex items-center justify-center md:justify-end gap-2 text-blue-600">
+                    <i data-lucide="map-pin" class="w-3"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">Sede Central - Larapa</span>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar Lucide Icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Animación de Barras basada en métricas MAE del PDF
+            setTimeout(() => {
+                // Ajustamos porcentajes visuales relativos para el gráfico central
+                // Tradicional MAE 11948 -> representamos como 60% de altura
+                document.getElementById('bar-trad').style.height = '60%';
+                // IA MAE 13573 -> representa un 73% de altura (proporcional al error mayor)
+                document.getElementById('bar-ia').style.height = '73%';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
